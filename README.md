@@ -15,9 +15,9 @@ El flujo general del sistema es:
 1. El usuario realiza una consulta.
 2. La consulta se transforma en un embedding mediante `paraphrase-multilingual-MiniLM-L12-v2`.
 3. ChromaDB realiza una búsqueda semántica sobre el dataset.
-4. Se recuperan los registros más relevantes.
+4. Se recuperan hasta cinco documentos semánticamente relacionados con la consulta del usuario.
 5. Los fragmentos recuperados se incorporan al prompt como contexto.
-6. Mistral-7B-Instruct genera una respuesta utilizando únicamente la información recuperada.
+6. Mistral-7B-Instruct recibe instrucciones para generar una respuesta utilizando la información recuperada como contexto.
 7. La respuesta se muestra mediante una interfaz desarrollada con Gradio.
 
 ## Tecnologías utilizadas
@@ -32,9 +32,9 @@ El flujo general del sistema es:
 
 ## Archivos del repositorio
 
-- `SciBot.ipynb`: notebook principal con la implementación del prototipo.
-- `Dataset_FINAL.csv`: base de conocimiento utilizada por SCI-BOT.
-- `requirements.txt`: dependencias principales del proyecto.
+- SCI_BOT_limpio.ipynb: notebook principal con la implementación del prototipo.
+- Dataset FINAL.csv: base de conocimiento académica compuesta por 407 registros de preguntas y respuestas.
+- requirements.txt: dependencias principales del proyecto.
 
 ## Ejecución
 
@@ -52,9 +52,11 @@ El archivo del modelo GGUF no se incluye en este repositorio debido a su tamaño
 
 ## Consideraciones
 
-SCI-BOT es un prototipo académico. Las respuestas dependen de la información disponible en su base de conocimiento y de la calidad de la recuperación semántica.
+SCI-BOT es un prototipo académico desarrollado como herramienta complementaria para estudiantes de Bioinformática y Biotecnología. Su base de conocimiento está compuesta por 407 registros de preguntas y respuestas elaborados específicamente para el proyecto.
 
-El sistema no utiliza información en tiempo real ni acceso a Internet para responder consultas académicas.
+El sistema utiliza una arquitectura RAG para recuperar información relevante y proporcionar contexto al modelo generativo. Sin embargo, la recuperación de información no garantiza que todas las respuestas sean científicamente correctas o completas.
+
+El prototipo no utiliza información en tiempo real ni acceso a Internet para responder consultas académicas. Su funcionamiento y tiempo de respuesta dependen de los recursos computacionales disponibles.
 
 ## Autora
 
